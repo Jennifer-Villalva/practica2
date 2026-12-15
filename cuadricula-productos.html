@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planes de Estudio | Jennifer</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #e2e8f0;
+            background:
+                radial-gradient(circle at top left, #173b70, transparent 40%),
+                linear-gradient(135deg, #050d1c, #0b1c35);
+        }
+
+        .encabezado {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .etiqueta-superior {
+            display: inline-block;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid #2563eb;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .encabezado h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: bold;
+            color: white;
+        }
+
+        .encabezado p {
+            color: #a8bdd8;
+            max-width: 600px;
+            margin: 15px auto;
+            line-height: 1.7;
+        }
+
+        .catalogo {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .producto {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(145deg, #172d49, #10213a);
+            border: 1px solid #294568;
+            border-radius: 18px;
+            padding: 28px 23px;
+            min-height: 390px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s, border-color 0.3s,
+                        box-shadow 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+            border-color: #60a5fa;
+            box-shadow: 0 18px 35px rgba(37, 99, 235, 0.2);
+        }
+
+        .icono {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: rgba(59, 130, 246, 0.15);
+            border-radius: 14px;
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .producto h2 {
+            color: #bfdbfe;
+            font-size: 1.35rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .producto p {
+            color: #bdcde0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .caracteristicas {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .caracteristicas li {
+            color: #dbeafe;
+            font-size: 14px;
+            margin-bottom: 11px;
+        }
+
+        .caracteristicas li::before {
+            content: "✓";
+            color: #38bdf8;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .precio {
+            color: #60a5fa;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 18px 0;
+        }
+
+        .precio small {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        .boton-plan {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton-plan:hover {
+            background: linear-gradient(90deg, #1d4ed8, #2563eb);
+            transform: scale(1.02);
+        }
+
+        /* PLAN PROFESIONAL DESTACADO */
+        .profesional {
+            border: 2px solid #22c55e;
+            background: linear-gradient(145deg, #123b38, #102b36);
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.15);
+        }
+
+        .profesional:hover {
+            border-color: #4ade80;
+            box-shadow: 0 0 35px rgba(34, 197, 94, 0.25);
+        }
+
+        .profesional .icono {
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .profesional h2 {
+            color: #86efac;
+        }
+
+        .profesional .precio {
+            color: #4ade80;
+        }
+
+        .profesional .caracteristicas li::before {
+            color: #4ade80;
+        }
+
+        .popular {
+            position: absolute;
+            top: -14px;
+            right: 18px;
+            background: #16a34a;
+            color: white;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .profesional .boton-plan {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+        }
+
+        .profesional .boton-plan:hover {
+            background: #16a34a;
+        }
+
+        .volver {
+            display: block;
+            width: fit-content;
+            margin: 45px auto 55px;
+            padding: 12px 24px;
+            color: #bfdbfe;
+            border: 1px solid #3b82f6;
+            border-radius: 9px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            color: white;
+            background: #2563eb;
+        }
+
+        .modal-content {
+            background: #122641;
+            color: white;
+            border: 1px solid #3b82f6;
+            border-radius: 16px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #294568;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #294568;
+        }
+
+        .modal-body p {
+            color: #cbd5e1;
+        }
+
+        .confirmacion {
+            background: rgba(22, 163, 74, 0.15);
+            border: 1px solid #22c55e;
+            color: #bbf7d0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .icono-exito {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #050d1c;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <span class="etiqueta-superior">CATÁLOGO TECNOLÓGICO</span>
+
+        <h1>Planes de Estudio</h1>
+
+        <p>
+            Descubre nuestras opciones de aprendizaje tecnológico.
+            Elige el plan que mejor se adapte a tus objetivos.
+        </p>
+    </header>
+
+    <!-- CUADRÍCULA DE PRODUCTOS -->
+    <main class="catalogo">
+
+        <!-- PLAN BÁSICO -->
+        <article class="producto">
+            <div>
+                <div class="icono">💻</div>
+
+                <h2>Plan Básico</h2>
+
+                <p>
+                    Ideal para comenzar en el mundo del desarrollo web
+                    y conocer los fundamentos de programación.
+                </p>
+
+                <ul class="caracteristicas">
+                    <li>Introducción a HTML</li>
+                    <li>Fundamentos de CSS</li>
+                    <li>Ejercicios prácticos</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="precio">$19 <small>/ mes</small></div>
+
+                <button class="boton-plan"
+                    onclick="mostrarPlan('Plan Básico', 19,
+                    'Introducción a HTML, fundamentos de CSS y ejercicios prácticos.')">
+                    Elegir plan
+                </button>
+            </div>
+        </article>
+
+        <!-- PLAN PROFESIONAL -->
+        <article class="producto profesional">
+            <span class="popular">★ MÁS POPULAR</span>
+
+            <div>
+                <div class="icono">🚀</div>
+
+                <h2>Plan Profesional</h2>
+
+                <p>
+                    Para quienes desean ampliar sus conocimientos
+                    y desarrollar proyectos tecnológicos.
+                </p>
+
+                <ul class="caracteristicas">
+                    <li>HTML y CSS avanzado</li>
+                    <li>JavaScript moderno</li>
+                    <li>Proyectos reales</li>
+                    <li>Mentorías grupales</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="precio">$39 <small>/ mes</small></div>
+
+                <button class="boton-plan"
+                    onclick="mostrarPlan('Plan Profesional', 39,
+                    'HTML y CSS avanzado, JavaScript moderno, proyectos reales y mentorías grupales.')">
+                    Elegir plan
+                </button>
+            </div>
+        </article>
+
+        <!-- PLAN EMPRESAS -->
+        <article class="producto">
+            <div>
+                <div class="icono">🏢</div>
+
+                <h2>Plan Empresas</h2>
+
+                <p>
+                    Una opción para equipos que buscan fortalecer
+                    sus habilidades tecnológicas.
+                </p>
+
+                <ul class="caracteristicas">
+                    <li>Capacitación personalizada</li>
+                    <li>Proyectos para equipos</li>
+                    <li>Seguimiento especializado</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="precio">$99 <small>/ mes</small></div>
+
+                <button class="boton-plan"
+                    onclick="mostrarPlan('Plan Empresas', 99,
+                    'Capacitación personalizada, proyectos para equipos y seguimiento especializado.')">
+                    Elegir plan
+                </button>
+            </div>
+        </article>
+
+        <!-- PLAN ESTUDIANTE -->
+        <article class="producto">
+            <div>
+                <div class="icono">🎓</div>
+
+                <h2>Plan Estudiante</h2>
+
+                <p>
+                    Una alternativa accesible para estudiantes
+                    que desean comenzar su formación tecnológica.
+                </p>
+
+                <ul class="caracteristicas">
+                    <li>Fundamentos de programación</li>
+                    <li>Introducción al desarrollo web</li>
+                    <li>Actividades de aprendizaje</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="precio">$9 <small>/ mes</small></div>
+
+                <button class="boton-plan"
+                    onclick="mostrarPlan('Plan Estudiante', 9,
+                    'Fundamentos de programación, introducción al desarrollo web y actividades de aprendizaje.')">
+                    Elegir plan
+                </button>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- VENTANA INTERACTIVA -->
+    <div class="modal fade" id="modalPlan" tabindex="-1"
+         aria-labelledby="tituloModal" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">
+                        Detalles del plan
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <h3 id="nombrePlan" class="text-info"></h3>
+
+                    <h2 id="precioPlan" class="text-success my-3"></h2>
+
+                    <p id="descripcionPlan"></p>
+
+                    <p class="small">
+                        Esta es una demostración académica de selección
+                        de productos. No se realizará ningún cobro.
+                    </p>
+
+                    <!-- MENSAJE DE CONFIRMACIÓN -->
+                    <div id="confirmacionPlan"
+                         class="confirmacion d-none"
+                         role="alert">
+
+                        <span class="icono-exito">✓</span>
+
+                        <strong>¡Selección confirmada!</strong>
+
+                        <p id="textoConfirmacion" class="mb-0"></p>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-outline-light"
+                        data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                    <button type="button"
+                        id="btnConfirmar"
+                        class="btn btn-primary"
+                        onclick="confirmarSeleccion()">
+                        Confirmar selección
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- REGRESAR AL PORTAFOLIO -->
+    <a href="index.html" class="volver">
+        ← Volver a mi portafolio
+    </a>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p class="mb-1">Mi Portafolio | Jennifer</p>
+        <p class="mb-0">Ejercicio académico de CSS Grid y Flexbox</p>
+    </footer>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let planSeleccionado = "";
+
+        // MOSTRAR DETALLES DEL PLAN
+        function mostrarPlan(nombre, precio, descripcion) {
+
+            planSeleccionado = nombre;
+
+            document.getElementById("nombrePlan").textContent = nombre;
+
+            document.getElementById("precioPlan").textContent =
+                "$" + precio + " / mes";
+
+            document.getElementById("descripcionPlan").textContent =
+                descripcion;
+
+            // Ocultar confirmación anterior
+            document.getElementById("confirmacionPlan")
+                .classList.add("d-none");
+
+            // Mostrar nuevamente el botón de confirmar
+            document.getElementById("btnConfirmar")
+                .classList.remove("d-none");
+
+            const ventana = new bootstrap.Modal(
+                document.getElementById("modalPlan")
+            );
+
+            ventana.show();
+        }
+
+        // CONFIRMAR SELECCIÓN SIN ALERTAS
+        function confirmarSeleccion() {
+
+            const mensaje = document.getElementById("confirmacionPlan");
+
+            document.getElementById("textoConfirmacion").textContent =
+                "Has seleccionado el " + planSeleccionado +
+                ". Esta es una demostración académica; no se realizará ningún cobro.";
+
+            mensaje.classList.remove("d-none");
+
+            // Ocultar el botón después de confirmar
+            document.getElementById("btnConfirmar")
+                .classList.add("d-none");
+        }
+    </script>
+
+</body>
+</html>
